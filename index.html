@@ -1,1 +1,345 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mumtozbek &amp; Sevinch — Sada Invite</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8f5f0;
+      --card: #ffffff;
+      --text: #2c2723;
+      --muted: #7a7067;
+      --gold: #b5945b;
+      --border: #e7dfd3;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .cover {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 32px 20px;
+      background: radial-gradient(circle at top, #fffdf9, var(--bg));
+    }
+    .top-bar {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.92);
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      backdrop-filter: blur(6px);
+    }
+    .bar-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      cursor: pointer;
+      color: var(--muted);
+      font-family: inherit;
+    }
+    .bar-btn.active {
+      background: var(--gold);
+      color: #fff;
+    }
+    .music-btn {
+      border-left: 1px solid var(--border);
+      padding-left: 12px;
+      color: var(--text);
+      font-weight: 500;
+    }
+    .eyebrow {
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-size: 12px;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+    h1, h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+    }
+    .names {
+      font-size: clamp(36px, 8vw, 62px);
+      line-height: 1.1;
+      margin-bottom: 14px;
+    }
+    .date-pill {
+      font-size: 15px;
+      letter-spacing: 4px;
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+    .btn {
+      background: var(--gold);
+      color: #fff;
+      border: none;
+      padding: 14px 30px;
+      border-radius: 999px;
+      font-size: 13px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 24px 18px 64px;
+      display: none;
+    }
+    .container.open { display: block; animation: fadeIn 0.6s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 32px 24px;
+      margin-bottom: 20px;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(44, 39, 35, 0.04);
+    }
+    .card h2 { font-size: 32px; margin-bottom: 10px; }
+    .calendar {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      max-width: 340px;
+      margin: 18px auto 0;
+      font-size: 13px;
+    }
+    .cal-head { color: var(--muted); font-weight: 500; padding-bottom: 6px; }
+    .cal-day { padding: 8px 0; border-radius: 50%; }
+    .cal-day.active { background: var(--gold); color: #fff; font-weight: 500; }
+    .map-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .map-btn {
+      border: 1px solid var(--gold);
+      color: var(--text);
+      padding: 10px 18px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 13px;
+    }
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .time-box {
+      background: var(--bg);
+      border-radius: 16px;
+      padding: 14px 8px;
+    }
+    .time-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 34px;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .time-label { font-size: 11px; color: var(--muted); margin-top: 4px; }
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      padding: 20px 0 36px;
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <button class="bar-btn active" onclick="setLang('uz')">UZ</button>
+    <button class="bar-btn" onclick="setLang('ru')">RU</button>
+    <button class="bar-btn music-btn" id="music-btn" onclick="toggleMusic()">♪ Musiqa</button>
+  </div>
+
+  <audio id="bg-music" loop preload="metadata">
+    <source src="music.mp3" type="audio/mpeg" />
+  </audio>
+
+  <section class="cover" id="cover">
+    <div class="eyebrow" id="t-eyebrow">Sizni nikoh oqshomimizga taklif etamiz</div>
+    <div class="names">Mumtozbek &amp; Sevinch</div>
+    <div class="date-pill">15 · 05 · 2027</div>
+    <button class="btn" id="t-open" onclick="openInvite()">Taklifnomani ochish</button>
+  </section>
+
+  <main class="container" id="invite">
+    <div class="card">
+      <h2 id="t-greet-title">Aziz yaqinlarimiz!</h2>
+      <p id="t-greet-text">Hayotimizdagi eng unutilmas kunni siz bilan birga nishonlash biz uchun katta baxt. Quvonchli oqshomimizda mehmonimiz bo‘ling.</p>
+    </div>
+
+    <div class="card">
+      <h2 id="t-cal-title">May, 2027</h2>
+      <div class="calendar" id="calendar"></div>
+    </div>
+
+    <div class="card">
+      <h2 id="t-loc-title">Manzil</h2>
+      <p id="t-venue"><strong>«Navro‘z» tantanalar saroyi</strong><br>Markaziy ko‘cha, 12-uy · Soat 18:00</p>
+      <div class="map-links">
+        <a class="map-btn" href="https://maps.google.com" target="_blank">Google Maps</a>
+        <a class="map-btn" href="https://yandex.uz/maps" target="_blank">Yandex Maps</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 id="t-cd-title">Baxtli kunimizgacha</h2>
+      <div class="countdown">
+        <div class="time-box"><div class="time-num" id="d">00</div><div class="time-label" id="l-d">Kun</div></div>
+        <div class="time-box"><div class="time-num" id="h">00</div><div class="time-label" id="l-h">Soat</div></div>
+        <div class="time-box"><div class="time-num" id="m">00</div><div class="time-label" id="l-m">Daqiqa</div></div>
+        <div class="time-box"><div class="time-num" id="s">00</div><div class="time-label" id="l-s">Soniya</div></div>
+      </div>
+    </div>
+
+    <footer>Sada Invite · @sada.invite.uz · Akramova Sevinchbonu</footer>
+  </main>
+
+  <script>
+    const texts = {
+      uz: {
+        eyebrow: "Sizni nikoh oqshomimizga taklif etamiz",
+        open: "Taklifnomani ochish",
+        greetTitle: "Aziz yaqinlarimiz!",
+        greetText: "Hayotimizdagi eng unutilmas kunni siz bilan birga nishonlash biz uchun katta baxt. Quvonchli oqshomimizda mehmonimiz bo‘ling.",
+        calTitle: "May, 2027",
+        locTitle: "Manzil",
+        venue: "<strong>«Navro‘z» tantanalar saroyi</strong><br>Markaziy ko‘cha, 12-uy · Soat 18:00",
+        cdTitle: "Baxtli kunimizgacha",
+        d: "Kun", h: "Soat", m: "Daqiqa", s: "Soniya",
+        days: ["Du", "Se", "Cho", "Pa", "Ju", "Sha", "Ya"],
+        play: "♪ Musiqa",
+        pause: "❚❚ Pauza"
+      },
+      ru: {
+        eyebrow: "Приглашаем вас на нашу свадьбу",
+        open: "Открыть приглашение",
+        greetTitle: "Дорогие родные и близкие!",
+        greetText: "Для нас большая радость разделить самый счастливый день нашей жизни вместе с вами. Будем ждать вас на нашем торжестве.",
+        calTitle: "Май, 2027",
+        locTitle: "Место проведения",
+        venue: "<strong>Банкетный зал «Навруз»</strong><br>Центральная ул., 12 · Начало в 18:00",
+        cdTitle: "До нашей встречи",
+        d: "Дней", h: "Часов", m: "Минут", s: "Секунд",
+        days: ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"],
+        play: "♪ Музыка",
+        pause: "❚❚ Пауза"
+      }
+    };
+
+    let currentLang = 'uz';
+    let isPlaying = false;
+    const music = document.getElementById('bg-music');
+    const musicBtn = document.getElementById('music-btn');
+
+    function updateMusicBtn() {
+      musicBtn.textContent = isPlaying ? texts[currentLang].pause : texts[currentLang].play;
+    }
+
+    async function toggleMusic() {
+      try {
+        if (!isPlaying) {
+          await music.play();
+          isPlaying = true;
+        } else {
+          music.pause();
+          isPlaying = false;
+        }
+        updateMusicBtn();
+      } catch (e) {
+        console.log('Audio ijro etilmadi:', e);
+      }
+    }
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.querySelectorAll('.top-bar .bar-btn:not(.music-btn)').forEach(b => {
+        b.classList.toggle('active', b.textContent.toLowerCase() === lang);
+      });
+      const t = texts[lang];
+      document.getElementById('t-eyebrow').textContent = t.eyebrow;
+      document.getElementById('t-open').textContent = t.open;
+      document.getElementById('t-greet-title').textContent = t.greetTitle;
+      document.getElementById('t-greet-text').textContent = t.greetText;
+      document.getElementById('t-cal-title').textContent = t.calTitle;
+      document.getElementById('t-loc-title').textContent = t.locTitle;
+      document.getElementById('t-venue').innerHTML = t.venue;
+      document.getElementById('t-cd-title').textContent = t.cdTitle;
+      document.getElementById('l-d').textContent = t.d;
+      document.getElementById('l-h').textContent = t.h;
+      document.getElementById('l-m').textContent = t.m;
+      document.getElementById('l-s').textContent = t.s;
+      renderCalendar(t.days);
+      updateMusicBtn();
+    }
+
+    function renderCalendar(days) {
+      const cal = document.getElementById('calendar');
+      cal.innerHTML = '';
+      days.forEach(d => {
+        const el = document.createElement('div');
+        el.className = 'cal-head';
+        el.textContent = d;
+        cal.appendChild(el);
+      });
+      for (let i = 0; i < 5; i++) cal.appendChild(document.createElement('div'));
+      for (let day = 1; day <= 31; day++) {
+        const el = document.createElement('div');
+        el.className = 'cal-day' + (day === 15 ? ' active' : '');
+        el.textContent = day;
+        cal.appendChild(el);
+      }
+    }
+
+    function openInvite() {
+      document.getElementById('invite').classList.add('open');
+      document.getElementById('invite').scrollIntoView({ behavior: 'smooth' });
+      if (!isPlaying) {
+        music.play().then(() => {
+          isPlaying = true;
+          updateMusicBtn();
+        }).catch(() => {});
+      }
+    }
+
+    const targetDate = new Date('2027-05-15T18:00:00+05:00').getTime();
+    setInterval(() => {
+      const diff = Math.max(0, targetDate - Date.now());
+      document.getElementById('d').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+      document.getElementById('h').textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+      document.getElementById('m').textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+      document.getElementById('s').textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+    }, 1000);
+
+    setLang('uz');
+  </script>
+</body>
+</html>
 
