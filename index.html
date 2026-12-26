@@ -151,4 +151,836 @@
       text-transform: uppercase;
       color: var(--gold-light);
       opacity: 0.88;
-      margin-bottom: 
+      margin-bottom: 18px;
+    }
+
+    .cover-names {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(44px, 11vw, 58px);
+      font-weight: 400;
+      color: #fff6e5;
+      line-height: 1.15;
+      margin-bottom: 14px;
+      text-shadow: 0 4px 20px rgba(201, 161, 93, 0.35);
+    }
+
+    .cover-date {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      letter-spacing: 4px;
+      color: var(--gold-light);
+      margin-bottom: 34px;
+    }
+
+    /* Shimmering Wax Seal Button */
+    .wax-seal-btn {
+      position: relative;
+      width: 118px;
+      height: 118px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      background: radial-gradient(circle at 30% 30%, #f5dfb0 0%, #c9a15d 45%, #8f692a 100%);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5), inset 0 2px 6px rgba(255, 255, 255, 0.65), inset 0 -4px 10px rgba(74, 51, 16, 0.6);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #3a1f08;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      animation: sealPulse 2.6s ease-in-out infinite;
+    }
+
+    .wax-seal-btn:hover,
+    .wax-seal-btn:active {
+      transform: scale(1.06);
+      box-shadow: 0 15px 38px rgba(201, 161, 93, 0.45), inset 0 2px 6px rgba(255, 255, 255, 0.8);
+    }
+
+    .wax-seal-inner {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      border: 1px solid rgba(58, 31, 8, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .seal-monogram {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      line-height: 1;
+    }
+
+    .seal-heart {
+      font-size: 13px;
+      margin-top: 4px;
+    }
+
+    @keyframes sealPulse {
+      0%, 100% { box-shadow: 0 12px 30px rgba(0,0,0,0.5), 0 0 0 0 rgba(234, 208, 155, 0.4); }
+      50% { box-shadow: 0 12px 30px rgba(0,0,0,0.5), 0 0 0 14px rgba(234, 208, 155, 0); }
+    }
+
+    .cover-hint {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255, 246, 229, 0.78);
+    }
+
+    /* Floating Top Controls */
+    .top-bar {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 28px);
+      max-width: 460px;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .pill-btn {
+      pointer-events: auto;
+      background: rgba(255, 250, 246, 0.85);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--glass-border);
+      color: var(--burgundy-mid);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 6px 18px rgba(90, 28, 41, 0.08);
+      transition: all 0.25s ease;
+    }
+
+    .pill-btn:hover {
+      background: #fff;
+      border-color: var(--gold);
+    }
+
+    .lang-switch {
+      pointer-events: auto;
+      display: inline-flex;
+      background: rgba(255, 250, 246, 0.85);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--glass-border);
+      border-radius: 999px;
+      padding: 3px;
+      box-shadow: 0 6px 18px rgba(90, 28, 41, 0.08);
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--burgundy-mid);
+      color: var(--gold-light);
+    }
+
+    /* Main Container */
+    .invitation-wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 82px 18px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
+      border-radius: 26px;
+      padding: 34px 24px;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(201, 161, 93, 0.18);
+      border-radius: 20px;
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 30px;
+      font-weight: 600;
+      color: var(--burgundy-mid);
+      margin-bottom: 14px;
+      line-height: 1.2;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 16px auto;
+      color: var(--gold);
+      font-size: 13px;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      width: 48px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    /* Hero Card */
+    .hero-names {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(46px, 12vw, 60px);
+      color: var(--burgundy-mid);
+      line-height: 1.15;
+      margin: 10px 0 12px;
+    }
+
+    .hero-date-badge {
+      display: inline-block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: 4px;
+      color: var(--gold-dark);
+      padding: 6px 20px;
+      border-top: 1px solid var(--glass-border);
+      border-bottom: 1px solid var(--glass-border);
+      margin-top: 6px;
+    }
+
+    .hero-text {
+      font-size: 14px;
+      line-height: 1.8;
+      color: var(--text-muted);
+      margin-top: 16px;
+      font-weight: 400;
+    }
+
+    .scroll-hint {
+      margin-top: 18px;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      animation: bounceDown 2s infinite;
+    }
+
+    @keyframes bounceDown {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(5px); }
+    }
+
+    /* Calendar */
+    .cal-month {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--burgundy-mid);
+      margin-bottom: 16px;
+      text-transform: capitalize;
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px 4px;
+      max-width: 340px;
+      margin: 0 auto;
+    }
+
+    .cal-weekday {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--gold-dark);
+      letter-spacing: 0.5px;
+      padding-bottom: 6px;
+    }
+
+    .cal-day {
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-main);
+      border-radius: 50%;
+    }
+
+    .cal-day.muted {
+      color: rgba(120, 93, 88, 0.35);
+    }
+
+    .cal-day.wedding-day {
+      background: radial-gradient(circle, var(--burgundy-mid) 0%, var(--burgundy-deep) 100%);
+      color: var(--gold-light);
+      font-weight: 700;
+      position: relative;
+      box-shadow: 0 6px 16px rgba(90, 28, 41, 0.35);
+      animation: dayGlow 2.4s ease-in-out infinite;
+    }
+
+    @keyframes dayGlow {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+
+    /* Venue Card */
+    .venue-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--burgundy-mid);
+      margin: 8px 0 6px;
+    }
+
+    .venue-sub {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      line-height: 1.6;
+    }
+
+    .map-buttons {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .map-btn {
+      text-decoration: none;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .map-btn.primary {
+      background: var(--burgundy-mid);
+      color: var(--gold-light);
+      border: 1px solid var(--burgundy-mid);
+    }
+
+    .map-btn.primary:hover {
+      background: var(--burgundy-deep);
+    }
+
+    .map-btn.secondary {
+      background: transparent;
+      color: var(--burgundy-mid);
+      border: 1px solid var(--gold);
+    }
+
+    .map-btn.secondary:hover {
+      background: rgba(201, 161, 93, 0.12);
+    }
+
+    /* Countdown */
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .count-box {
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 14px 6px;
+    }
+
+    .count-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--burgundy-mid);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .count-label {
+      font-size: 9px;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      font-weight: 600;
+    }
+
+    /* Program Timeline */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-top: 18px;
+      text-align: left;
+      padding: 0 8px;
+    }
+
+    .timeline-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: rgba(255, 255, 255, 0.55);
+      border: 1px solid rgba(201, 161, 93, 0.22);
+      border-radius: 16px;
+      padding: 14px 16px;
+    }
+
+    .time-badge {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--burgundy-mid);
+      min-width: 60px;
+      text-align: center;
+      border-right: 1px solid var(--glass-border);
+      padding-right: 12px;
+    }
+
+    .time-desc {
+      font-size: 13px;
+      color: var(--text-main);
+      font-weight: 500;
+    }
+
+    /* Footer */
+    .footer-card {
+      padding: 28px 20px;
+    }
+
+    .footer-names {
+      font-family: 'Great Vibes', cursive;
+      font-size: 38px;
+      color: var(--burgundy-mid);
+      margin: 10px 0 6px;
+    }
+
+    .brand-tag {
+      margin-top: 18px;
+      font-size: 11px;
+      letter-spacing: 1.8px;
+      color: var(--text-muted);
+    }
+
+    .brand-tag a {
+      color: var(--gold-dark);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .scroll-top-btn {
+      margin-top: 16px;
+      background: transparent;
+      border: 1px solid var(--glass-border);
+      color: var(--burgundy-mid);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 16px;
+      transition: all 0.25s ease;
+    }
+
+    .scroll-top-btn:hover {
+      background: var(--burgundy-mid);
+      color: var(--gold-light);
+    }
+  </style>
+</head>
+<body class="locked">
+
+  <!-- Ambient Background Orbs -->
+  <div class="bg-ambient">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- Opening Cover Screen -->
+  <div class="cover-screen" id="coverScreen">
+    <div class="cover-frame">
+      <div class="cover-subtitle" data-i18n="coverSubtitle">Nikoh oqshomiga taklifnoma</div>
+      <h1 class="cover-names">Mumtozbek &amp; Sevinch</h1>
+      <div class="cover-date">10 · 01 · 2027</div>
+      <button class="wax-seal-btn" id="openBtn" aria-label="Open Invitation">
+        <div class="wax-seal-inner">
+          <span class="seal-monogram">M&amp;S</span>
+          <span class="seal-heart">♡</span>
+        </div>
+      </button>
+      <div class="cover-hint" data-i18n="coverHint">Muhrni bosib taklifnomani oching</div>
+    </div>
+  </div>
+
+  <!-- Floating Top Bar -->
+  <div class="top-bar">
+    <button class="pill-btn" id="musicBtn" type="button">
+      <span id="musicIcon">♪</span>
+      <span data-i18n="musicLabel">Musiqa</span>
+    </button>
+    <div class="lang-switch">
+      <button class="lang-btn active" data-lang="uz" type="button">UZ</button>
+      <button class="lang-btn" data-lang="ru" type="button">RU</button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main class="invitation-wrapper">
+
+    <!-- Hero Section -->
+    <section class="card visible">
+      <div class="eyebrow" data-i18n="heroEyebrow">Bizning eng go‘zal kunimiz</div>
+      <h2 class="hero-names">Mumtozbek &amp; Sevinch</h2>
+      <div class="hero-date-badge">10 · 01 · 2027</div>
+      <div class="divider">❀</div>
+      <h3 class="section-title" data-i18n="inviteHeading">Nikoh oqshomimizga taklif qilamiz</h3>
+      <p class="hero-text" data-i18n="inviteBody">
+        Aziz va qadrli mehmonimiz! Hayotimizning eng baxtli kunida sizni yonimizda ko‘rish biz uchun katta baxt. Sizning samimiy tabassumingiz, duolaringiz va ezgu tilaklaringiz ushbu kunimizga yanada fayz bag‘ishlaydi.
+      </p>
+      <div class="scroll-hint" data-i18n="scrollHint">Pastga suring ↓</div>
+    </section>
+
+    <!-- Calendar Section (January 2027) -->
+    <section class="card">
+      <div class="eyebrow" data-i18n="saveTheDate">Sanani eslab qoling</div>
+      <div class="cal-month" data-i18n="calMonth">Yanvar, 2027</div>
+      <div class="cal-grid" id="calendarGrid">
+        <!-- Weekdays populated by JS for language switch -->
+      </div>
+      <div class="divider">♡</div>
+      <p class="hero-text" style="margin-top: 8px;" data-i18n="weddingDateText">
+        10-yanvar, 2027-yil · Yakshanba · Soat 18:00
+      </p>
+    </section>
+
+    <!-- Venue & Maps Section -->
+    <section class="card">
+      <div class="eyebrow" data-i18n="venueEyebrow">Manzil</div>
+      <h3 class="section-title" data-i18n="venueHeading">Tantana o‘tkaziladigan joy</h3>
+      <div class="venue-name">«Navro‘z»</div>
+      <div class="venue-sub" data-i18n="venueSub">Tantanalar saroyi · Soat 18:00</div>
+      <div class="map-buttons">
+        <a class="map-btn primary" href="https://maps.google.com/?q=Navroz+tantanalar+saroyi" target="_blank" rel="noopener">Google Maps ↗</a>
+        <a class="map-btn secondary" href="https://yandex.com/maps/?text=Navroz+tantanalar+saroyi" target="_blank" rel="noopener">Yandex Maps ↗</a>
+      </div>
+    </section>
+
+    <!-- Live Countdown Section -->
+    <section class="card">
+      <div class="eyebrow" data-i18n="countdownEyebrow">Vaqt hisobi</div>
+      <h3 class="section-title" data-i18n="countdownHeading">Baxtli kunimizgacha</h3>
+      <div class="countdown-grid">
+        <div class="count-box">
+          <div class="count-num" id="days">00</div>
+          <div class="count-label" data-i18n="lblDays">Kun</div>
+        </div>
+        <div class="count-box">
+          <div class="count-num" id="hours">00</div>
+          <div class="count-label" data-i18n="lblHours">Soat</div>
+        </div>
+        <div class="count-box">
+          <div class="count-num" id="minutes">00</div>
+          <div class="count-label" data-i18n="lblMinutes">Daqiqa</div>
+        </div>
+        <div class="count-box">
+          <div class="count-num" id="seconds">00</div>
+          <div class="count-label" data-i18n="lblSeconds">Soniya</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Program Timeline -->
+    <section class="card">
+      <div class="eyebrow" data-i18n="programEyebrow">Bayram rejasi</div>
+      <h3 class="section-title" data-i18n="programHeading">Bayram dasturi</h3>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="time-badge">18:00</div>
+          <div class="time-desc" data-i18n="prog1">Mehmonlarni kutib olish</div>
+        </div>
+        <div class="timeline-item">
+          <div class="time-badge">18:30</div>
+          <div class="time-desc" data-i18n="prog2">Bayram tantanalarining boshlanishi</div>
+        </div>
+        <div class="timeline-item">
+          <div class="time-badge">...</div>
+          <div class="time-desc" data-i18n="prog3">Quvonchli va unutilmas lahzalar</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <section class="card footer-card">
+      <div class="eyebrow" data-i18n="footerEyebrow">Sizni kutamiz</div>
+      <p class="hero-text" style="margin-top: 6px;" data-i18n="footerText">
+        Tashrifingiz biz uchun eng katta sovg‘a bo‘ladi. Baxtimizga sherik bo‘ling!
+      </p>
+      <div class="footer-names">Mumtozbek &amp; Sevinch</div>
+      <div style="font-size: 12px; letter-spacing: 3px; color: var(--gold-dark);">10 · 01 · 2027</div>
+      <button class="scroll-top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="Scroll to top">↑</button>
+      <div class="brand-tag">
+        Created by <a href="https://instagram.com/sada.invite.uz" target="_blank" rel="noopener">@sada.invite.uz</a>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const translations = {
+      uz: {
+        coverSubtitle: "Nikoh oqshomiga taklifnoma",
+        coverHint: "Muhrni bosib taklifnomani oching",
+        musicLabel: "Musiqa",
+        heroEyebrow: "Bizning eng go‘zal kunimiz",
+        inviteHeading: "Nikoh oqshomimizga taklif qilamiz",
+        inviteBody: "Aziz va qadrli mehmonimiz! Hayotimizning eng baxtli kunida sizni yonimizda ko‘rish biz uchun katta baxt. Sizning samimiy tabassumingiz, duolaringiz va ezgu tilaklaringiz ushbu kunimizga yanada fayz bag‘ishlaydi.",
+        scrollHint: "Pastga suring ↓",
+        saveTheDate: "Sanani eslab qoling",
+        calMonth: "Yanvar, 2027",
+        weddingDateText: "10-yanvar, 2027-yil · Yakshanba · Soat 18:00",
+        venueEyebrow: "Manzil",
+        venueHeading: "Tantana o‘tkaziladigan joy",
+        venueSub: "Tantanalar saroyi · Soat 18:00",
+        countdownEyebrow: "Vaqt hisobi",
+        countdownHeading: "Baxtli kunimizgacha",
+        lblDays: "Kun",
+        lblHours: "Soat",
+        lblMinutes: "Daqiqa",
+        lblSeconds: "Soniya",
+        programEyebrow: "Bayram rejasi",
+        programHeading: "Bayram dasturi",
+        prog1: "Mehmonlarni kutib olish",
+        prog2: "Bayram tantanalarining boshlanishi",
+        prog3: "Quvonchli va unutilmas lahzalar",
+        footerEyebrow: "Sizni kutamiz",
+        footerText: "Tashrifingiz biz uchun eng katta sovg‘a bo‘ladi. Baxtimizga sherik bo‘ling!",
+        weekdays: ["Du", "Se", "Ch", "Pa", "Ju", "Sh", "Ya"]
+      },
+      ru: {
+        coverSubtitle: "Приглашение на свадьбу",
+        coverHint: "Нажмите на печать, чтобы открыть",
+        musicLabel: "Музыка",
+        heroEyebrow: "Наш самый прекрасный день",
+        inviteHeading: "Приглашаем на нашу свадьбу",
+        inviteBody: "Дорогие наши родные и близкие! В этот самый счастливый день нашей жизни мы будем бесконечно рады видеть вас рядом. Ваши искренние улыбки и тёплые пожелания сделают наш праздник особенным.",
+        scrollHint: "Листайте вниз ↓",
+        saveTheDate: "Сохраните дату",
+        calMonth: "Январь, 2027",
+        weddingDateText: "10 января 2027 года · Воскресенье · 18:00",
+        venueEyebrow: "Место проведения",
+        venueHeading: "Ждём вас по адресу",
+        venueSub: "Банкетный зал · Начало в 18:00",
+        countdownEyebrow: "Считаем мгновения",
+        countdownHeading: "До нашей свадьбы осталось",
+        lblDays: "Дней",
+        lblHours: "Часов",
+        lblMinutes: "Минут",
+        lblSeconds: "Секунд",
+        programEyebrow: "План вечера",
+        programHeading: "Программа праздника",
+        prog1: "Сбор и встреча гостей",
+        prog2: "Начало свадебного торжества",
+        prog3: "Радостные и незабываемые моменты",
+        footerEyebrow: "Мы ждём вас",
+        footerText: "Ваше присутствие — самый главный подарок для нас. Разделите наше счастье!",
+        weekdays: ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"]
+      }
+    };
+
+    let currentLang = "uz";
+
+    function renderCalendar(lang) {
+      const grid = document.getElementById("calendarGrid");
+      grid.innerHTML = "";
+      translations[lang].weekdays.forEach(w => {
+        const el = document.createElement("div");
+        el.className = "cal-weekday";
+        el.textContent = w;
+        grid.appendChild(el);
+      });
+
+      // January 2027 starts on Friday (trailing Dec 28, 29, 30, 31)
+      const prevDays = [28, 29, 30, 31];
+      prevDays.forEach(d => {
+        const el = document.createElement("div");
+        el.className = "cal-day muted";
+        el.textContent = d;
+        grid.appendChild(el);
+      });
+
+      for (let d = 1; d <= 31; d++) {
+        const el = document.createElement("div");
+        el.className = "cal-day" + (d === 10 ? " wedding-day" : "");
+        el.textContent = d;
+        grid.appendChild(el);
+      }
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.querySelectorAll(".lang-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.lang === lang);
+      });
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.dataset.i18n;
+        if (translations[lang][key]) {
+          el.textContent = translations[lang][key];
+        }
+      });
+      renderCalendar(lang);
+    }
+
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.addEventListener("click", () => setLanguage(btn.dataset.lang));
+    });
+
+    // Gentle synthesized piano music via Web Audio API
+    let audioCtx = null;
+    let musicPlaying = false;
+    let musicInterval = null;
+    const notes = [261.63, 329.63, 392.00, 493.88, 523.25, 493.88, 392.00, 329.63];
+    let noteIdx = 0;
+
+    function playNote() {
+      if (!audioCtx || !musicPlaying) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(notes[noteIdx % notes.length], audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.055, audioCtx.currentTime + 0.15);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.8);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 1.9);
+      noteIdx++;
+    }
+
+    function toggleMusic(forcePlay = false) {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+      if (forcePlay && musicPlaying) return;
+
+      musicPlaying = forcePlay ? true : !musicPlaying;
+      const icon = document.getElementById("musicIcon");
+      if (musicPlaying) {
+        icon.textContent = "♫";
+        playNote();
+        musicInterval = setInterval(playNote, 1200);
+      } else {
+        icon.textContent = "♪";
+        clearInterval(musicInterval);
+      }
+    }
+
+    document.getElementById("musicBtn").addEventListener("click", () => toggleMusic(false));
+
+    // Cover Open Handler
+    document.getElementById("openBtn").addEventListener("click", () => {
+      document.getElementById("coverScreen").classList.add("opened");
+      document.body.classList.remove("locked");
+      toggleMusic(true);
+    });
+
+    // Countdown Timer to 10.01.2027 18:00 (UTC+5)
+    const targetDate = new Date("2027-01-10T18:00:00+05:00").getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const diff = Math.max(0, targetDate - now);
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("days").textContent = String(d).padStart(2, "0");
+      document.getElementById("hours").textContent = String(h).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(m).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(s).padStart(2, "0");
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // Scroll reveal animation
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll(".card").forEach(card => observer.observe(card));
+
+    // Initial calendar render
+    renderCalendar("uz");
+  </script>
+</body>
+</html>
