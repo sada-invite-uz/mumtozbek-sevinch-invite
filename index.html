@@ -295,7 +295,7 @@
       z-index: 1;
       max-width: 480px;
       margin: 0 auto;
-      padding: 82px 18px 48px;
+      padding: 82px 18px 40px;
       display: flex;
       flex-direction: column;
       gap: 24px;
@@ -537,73 +537,17 @@
       font-weight: 600;
     }
 
-    .timeline {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-      margin-top: 18px;
-      text-align: left;
-      padding: 0 8px;
-    }
-
-    .timeline-item {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      background: rgba(255, 255, 255, 0.55);
-      border: 1px solid rgba(201, 161, 93, 0.22);
-      border-radius: 16px;
-      padding: 14px 16px;
-    }
-
-    .time-badge {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 22px;
-      font-weight: 700;
-      color: var(--burgundy-mid);
-      min-width: 60px;
+    .footer-minimal {
       text-align: center;
-      border-right: 1px solid var(--glass-border);
-      padding-right: 12px;
-    }
-
-    .time-desc {
-      font-size: 13px;
-      color: var(--text-main);
-      font-weight: 500;
-    }
-
-    .footer-card {
-      padding: 28px 20px;
-    }
-
-    .footer-names {
-      font-family: 'Great Vibes', cursive;
-      font-size: 38px;
-      color: var(--burgundy-mid);
-      margin: 10px 0 6px;
-    }
-
-    .brand-tag {
-      margin-top: 18px;
-      font-size: 11px;
-      letter-spacing: 1.8px;
-      color: var(--text-muted);
-    }
-
-    .brand-tag a {
-      color: var(--gold-dark);
-      text-decoration: none;
-      font-weight: 600;
+      padding: 10px 0 8px;
     }
 
     .scroll-top-btn {
-      margin-top: 16px;
-      background: transparent;
+      background: rgba(255, 250, 246, 0.85);
       border: 1px solid var(--glass-border);
       color: var(--burgundy-mid);
-      width: 38px;
-      height: 38px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
       cursor: pointer;
       font-size: 16px;
@@ -613,6 +557,19 @@
     .scroll-top-btn:hover {
       background: var(--burgundy-mid);
       color: var(--gold-light);
+    }
+
+    .brand-tag {
+      margin-top: 14px;
+      font-size: 11px;
+      letter-spacing: 1.8px;
+      color: var(--text-muted);
+    }
+
+    .brand-tag a {
+      color: var(--gold-dark);
+      text-decoration: none;
+      font-weight: 600;
     }
   </style>
 </head>
@@ -706,37 +663,12 @@
       </div>
     </section>
 
-    <section class="card">
-      <div class="eyebrow" data-i18n="programEyebrow">Bayram rejasi</div>
-      <h3 class="section-title" data-i18n="programHeading">Bayram dasturi</h3>
-      <div class="timeline">
-        <div class="timeline-item">
-          <div class="time-badge">18:00</div>
-          <div class="time-desc" data-i18n="prog1">Mehmonlarni kutib olish</div>
-        </div>
-        <div class="timeline-item">
-          <div class="time-badge">18:30</div>
-          <div class="time-desc" data-i18n="prog2">Bayram tantanalarining boshlanishi</div>
-        </div>
-        <div class="timeline-item">
-          <div class="time-badge">...</div>
-          <div class="time-desc" data-i18n="prog3">Quvonchli va unutilmas lahzalar</div>
-        </div>
-      </div>
-    </section>
-
-    <section class="card footer-card">
-      <div class="eyebrow" data-i18n="footerEyebrow">Sizni kutamiz</div>
-      <p class="hero-text" style="margin-top: 6px;" data-i18n="footerText">
-        Tashrifingiz biz uchun eng katta sovg‘a bo‘ladi. Baxtimizga sherik bo‘ling!
-      </p>
-      <div class="footer-names">Mumtozbek &amp; Sevinch</div>
-      <div style="font-size: 12px; letter-spacing: 3px; color: var(--gold-dark);">10 · 01 · 2027</div>
+    <footer class="footer-minimal">
       <button class="scroll-top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="Top">↑</button>
       <div class="brand-tag">
         Created by <a href="https://instagram.com/sada.invite.uz" target="_blank" rel="noopener">@sada.invite.uz</a>
       </div>
-    </section>
+    </footer>
 
   </main>
 
@@ -760,13 +692,6 @@
         lblHours: "Soat",
         lblMinutes: "Daqiqa",
         lblSeconds: "Soniya",
-        programEyebrow: "Bayram rejasi",
-        programHeading: "Bayram dasturi",
-        prog1: "Mehmonlarni kutib olish",
-        prog2: "Bayram tantanalarining boshlanishi",
-        prog3: "Quvonchli va unutilmas lahzalar",
-        footerEyebrow: "Sizni kutamiz",
-        footerText: "Tashrifingiz biz uchun eng katta sovg‘a bo‘ladi. Baxtimizga sherik bo‘ling!",
         weekdays: ["Du", "Se", "Ch", "Pa", "Ju", "Sh", "Ya"]
       },
       ru: {
@@ -787,13 +712,6 @@
         lblHours: "Часов",
         lblMinutes: "Минут",
         lblSeconds: "Секунд",
-        programEyebrow: "План вечера",
-        programHeading: "Программа праздника",
-        prog1: "Сбор и встреча гостей",
-        prog2: "Начало свадебного торжества",
-        prog3: "Радостные и незабываемые моменты",
-        footerEyebrow: "Мы ждём вас",
-        footerText: "Ваше присутствие — самый главный подарок для нас. Разделите наше счастье!",
         weekdays: ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"]
       }
     };
