@@ -1,848 +1,200 @@
-<!DOCTYPE html>
+
+<!doctype html>
 <html lang="uz">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Mumtozbek &amp; Sevinch | Nikoh taklifnomasi</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg-ivory: #fdf7f2;
-      --bg-blush: #f7e6df;
-      --bg-champagne: #efe0d3;
-      --burgundy-deep: #3d111a;
-      --burgundy-mid: #5a1c29;
-      --gold: #c9a15d;
-      --gold-light: #ead09b;
-      --gold-dark: #9c7638;
-      --text-main: #3a2323;
-      --text-muted: #785d58;
-      --glass-bg: rgba(255, 250, 246, 0.78);
-      --glass-border: rgba(201, 161, 93, 0.35);
-      --shadow-soft: 0 18px 45px rgba(90, 28, 41, 0.08);
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: 'Montserrat', sans-serif;
-      color: var(--text-main);
-      background: linear-gradient(160deg, var(--bg-ivory) 0%, var(--bg-blush) 45%, var(--bg-champagne) 100%);
-      min-height: 100vh;
-      overflow-x: hidden;
-      position: relative;
-    }
-
-    body.locked {
-      overflow: hidden;
-      height: 100vh;
-    }
-
-    .bg-ambient {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      overflow: hidden;
-    }
-
-    .orb {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(60px);
-      opacity: 0.45;
-      animation: floatOrb 18s ease-in-out infinite alternate;
-    }
-
-    .orb-1 {
-      width: 340px;
-      height: 340px;
-      background: radial-gradient(circle, #f3cfc6 0%, transparent 70%);
-      top: -80px;
-      left: -80px;
-      animation-duration: 20s;
-    }
-
-    .orb-2 {
-      width: 420px;
-      height: 420px;
-      background: radial-gradient(circle, #ecd2a4 0%, transparent 70%);
-      top: 38%;
-      right: -120px;
-      animation-duration: 24s;
-      animation-delay: -5s;
-    }
-
-    .orb-3 {
-      width: 360px;
-      height: 360px;
-      background: radial-gradient(circle, #e8c2c8 0%, transparent 70%);
-      bottom: -90px;
-      left: 15%;
-      animation-duration: 22s;
-      animation-delay: -10s;
-    }
-
-    @keyframes floatOrb {
-      0% { transform: translate(0, 0) scale(1); }
-      50% { transform: translate(35px, -25px) scale(1.08); }
-      100% { transform: translate(-25px, 30px) scale(0.96); }
-    }
-
-    .cover-screen {
-      position: fixed;
-      inset: 0;
-      z-index: 1000;
-      background: radial-gradient(circle at center, var(--burgundy-mid) 0%, var(--burgundy-deep) 75%, #24080e 100%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 32px 24px;
-      color: var(--gold-light);
-      transition: opacity 1s cubic-bezier(0.4, 0, 0.2, 1), visibility 1s ease, transform 1s ease;
-    }
-
-    .cover-screen.opened {
-      opacity: 0;
-      visibility: hidden;
-      transform: scale(1.05);
-      pointer-events: none;
-    }
-
-    .cover-frame {
-      position: relative;
-      max-width: 420px;
-      width: 100%;
-      padding: 48px 28px;
-      border: 1px solid rgba(234, 208, 155, 0.35);
-      border-radius: 28px;
-      background: rgba(255, 255, 255, 0.03);
-      backdrop-filter: blur(8px);
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
-    }
-
-    .cover-frame::before {
-      content: "";
-      position: absolute;
-      inset: 8px;
-      border: 1px dashed rgba(234, 208, 155, 0.22);
-      border-radius: 22px;
-      pointer-events: none;
-    }
-
-    .cover-subtitle {
-      font-size: 11px;
-      letter-spacing: 3.5px;
-      text-transform: uppercase;
-      color: var(--gold-light);
-      opacity: 0.88;
-      margin-bottom: 18px;
-    }
-
-    .cover-names {
-      font-family: 'Great Vibes', cursive;
-      font-size: clamp(44px, 11vw, 58px);
-      font-weight: 400;
-      color: #fff6e5;
-      line-height: 1.15;
-      margin-bottom: 14px;
-      text-shadow: 0 4px 20px rgba(201, 161, 93, 0.35);
-    }
-
-    .cover-date {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 20px;
-      letter-spacing: 4px;
-      color: var(--gold-light);
-      margin-bottom: 34px;
-    }
-
-    .wax-seal-btn {
-      position: relative;
-      width: 118px;
-      height: 118px;
-      margin: 0 auto;
-      border-radius: 50%;
-      border: none;
-      cursor: pointer;
-      background: radial-gradient(circle at 30% 30%, #f5dfb0 0%, #c9a15d 45%, #8f692a 100%);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5), inset 0 2px 6px rgba(255, 255, 255, 0.65), inset 0 -4px 10px rgba(74, 51, 16, 0.6);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      color: #3a1f08;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-      animation: sealPulse 2.6s ease-in-out infinite;
-    }
-
-    .wax-seal-btn:hover,
-    .wax-seal-btn:active {
-      transform: scale(1.06);
-      box-shadow: 0 15px 38px rgba(201, 161, 93, 0.45), inset 0 2px 6px rgba(255, 255, 255, 0.8);
-    }
-
-    .wax-seal-inner {
-      width: 96px;
-      height: 96px;
-      border-radius: 50%;
-      border: 1px solid rgba(58, 31, 8, 0.35);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .seal-monogram {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 24px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      line-height: 1;
-    }
-
-    .seal-heart {
-      font-size: 13px;
-      margin-top: 4px;
-    }
-
-    @keyframes sealPulse {
-      0%, 100% { box-shadow: 0 12px 30px rgba(0,0,0,0.5), 0 0 0 0 rgba(234, 208, 155, 0.4); }
-      50% { box-shadow: 0 12px 30px rgba(0,0,0,0.5), 0 0 0 14px rgba(234, 208, 155, 0); }
-    }
-
-    .top-bar {
-      position: fixed;
-      top: 16px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: calc(100% - 28px);
-      max-width: 460px;
-      z-index: 100;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      pointer-events: none;
-    }
-
-    .pill-btn {
-      pointer-events: auto;
-      background: rgba(255, 250, 246, 0.85);
-      backdrop-filter: blur(10px);
-      border: 1px solid var(--glass-border);
-      color: var(--burgundy-mid);
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 1px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      box-shadow: 0 6px 18px rgba(90, 28, 41, 0.08);
-      transition: all 0.25s ease;
-    }
-
-    .pill-btn:hover {
-      background: #fff;
-      border-color: var(--gold);
-    }
-
-    .lang-switch {
-      pointer-events: auto;
-      display: inline-flex;
-      background: rgba(255, 250, 246, 0.85);
-      backdrop-filter: blur(10px);
-      border: 1px solid var(--glass-border);
-      border-radius: 999px;
-      padding: 3px;
-      box-shadow: 0 6px 18px rgba(90, 28, 41, 0.08);
-    }
-
-    .lang-btn {
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      font-size: 11px;
-      font-weight: 600;
-      padding: 5px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.25s ease;
-    }
-
-    .lang-btn.active {
-      background: var(--burgundy-mid);
-      color: var(--gold-light);
-    }
-
-    .invitation-wrapper {
-      position: relative;
-      z-index: 1;
-      max-width: 480px;
-      margin: 0 auto;
-      padding: 82px 18px 40px;
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-    }
-
-    .card {
-      background: var(--glass-bg);
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--glass-border);
-      border-radius: 26px;
-      padding: 34px 24px;
-      text-align: center;
-      box-shadow: var(--shadow-soft);
-      position: relative;
-      overflow: hidden;
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.8s ease, transform 0.8s ease;
-    }
-
-    .card.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .card::before {
-      content: "";
-      position: absolute;
-      inset: 8px;
-      border: 1px solid rgba(201, 161, 93, 0.18);
-      border-radius: 20px;
-      pointer-events: none;
-    }
-
-    .eyebrow {
-      font-size: 10px;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: var(--gold-dark);
-      font-weight: 600;
-      margin-bottom: 12px;
-    }
-
-    .section-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 30px;
-      font-weight: 600;
-      color: var(--burgundy-mid);
-      margin-bottom: 14px;
-      line-height: 1.2;
-    }
-
-    .divider {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      margin: 16px auto;
-      color: var(--gold);
-      font-size: 13px;
-    }
-
-    .divider::before,
-    .divider::after {
-      content: "";
-      width: 48px;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--gold), transparent);
-    }
-
-    .hero-names {
-      font-family: 'Great Vibes', cursive;
-      font-size: clamp(46px, 12vw, 60px);
-      color: var(--burgundy-mid);
-      line-height: 1.15;
-      margin: 10px 0 12px;
-    }
-
-    .hero-date-badge {
-      display: inline-block;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 22px;
-      font-weight: 600;
-      letter-spacing: 4px;
-      color: var(--gold-dark);
-      padding: 6px 20px;
-      border-top: 1px solid var(--glass-border);
-      border-bottom: 1px solid var(--glass-border);
-      margin-top: 6px;
-    }
-
-    .hero-text {
-      font-size: 14px;
-      line-height: 1.8;
-      color: var(--text-muted);
-      margin-top: 16px;
-      font-weight: 400;
-    }
-
-    .cal-month {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 24px;
-      font-weight: 600;
-      color: var(--burgundy-mid);
-      margin-bottom: 16px;
-      text-transform: capitalize;
-    }
-
-    .cal-grid {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 6px 4px;
-      max-width: 340px;
-      margin: 0 auto;
-    }
-
-    .cal-weekday {
-      font-size: 10px;
-      font-weight: 600;
-      color: var(--gold-dark);
-      letter-spacing: 0.5px;
-      padding-bottom: 6px;
-    }
-
-    .cal-day {
-      aspect-ratio: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--text-main);
-      border-radius: 50%;
-    }
-
-    .cal-day.muted {
-      color: rgba(120, 93, 88, 0.35);
-    }
-
-    .cal-day.wedding-day {
-      background: radial-gradient(circle, var(--burgundy-mid) 0%, var(--burgundy-deep) 100%);
-      color: var(--gold-light);
-      font-weight: 700;
-      position: relative;
-      box-shadow: 0 6px 16px rgba(90, 28, 41, 0.35);
-      animation: dayGlow 2.4s ease-in-out infinite;
-    }
-
-    @keyframes dayGlow {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.08); }
-    }
-
-    .venue-name {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 26px;
-      font-weight: 700;
-      color: var(--burgundy-mid);
-      margin: 8px 0 6px;
-    }
-
-    .venue-sub {
-      font-size: 14px;
-      color: var(--text-muted);
-      margin-bottom: 18px;
-      line-height: 1.6;
-    }
-
-    .map-buttons {
-      display: flex;
-      gap: 10px;
-      justify-content: center;
-      flex-wrap: wrap;
-      margin-top: 14px;
-    }
-
-    .map-btn {
-      text-decoration: none;
-      padding: 11px 18px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 1.2px;
-      text-transform: uppercase;
-      transition: all 0.25s ease;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .map-btn.primary {
-      background: var(--burgundy-mid);
-      color: var(--gold-light);
-      border: 1px solid var(--burgundy-mid);
-    }
-
-    .map-btn.primary:hover {
-      background: var(--burgundy-deep);
-    }
-
-    .map-btn.secondary {
-      background: transparent;
-      color: var(--burgundy-mid);
-      border: 1px solid var(--gold);
-    }
-
-    .map-btn.secondary:hover {
-      background: rgba(201, 161, 93, 0.12);
-    }
-
-    .countdown-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin-top: 16px;
-    }
-
-    .count-box {
-      background: rgba(255, 255, 255, 0.65);
-      border: 1px solid var(--glass-border);
-      border-radius: 16px;
-      padding: 14px 6px;
-    }
-
-    .count-num {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 30px;
-      font-weight: 700;
-      color: var(--burgundy-mid);
-      line-height: 1;
-      margin-bottom: 6px;
-    }
-
-    .count-label {
-      font-size: 9px;
-      letter-spacing: 1.2px;
-      text-transform: uppercase;
-      color: var(--gold-dark);
-      font-weight: 600;
-    }
-
-    .footer-minimal {
-      text-align: center;
-      padding: 10px 0 8px;
-    }
-
-    .scroll-top-btn {
-      background: rgba(255, 250, 246, 0.85);
-      border: 1px solid var(--glass-border);
-      color: var(--burgundy-mid);
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      cursor: pointer;
-      font-size: 16px;
-      transition: all 0.25s ease;
-    }
-
-    .scroll-top-btn:hover {
-      background: var(--burgundy-mid);
-      color: var(--gold-light);
-    }
-
-    .brand-tag {
-      margin-top: 14px;
-      font-size: 11px;
-      letter-spacing: 1.8px;
-      color: var(--text-muted);
-    }
-
-    .brand-tag a {
-      color: var(--gold-dark);
-      text-decoration: none;
-      font-weight: 600;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Javohir & Madina — Wedding Invitation</title>
+<style>
+:root{--paper:#fffaf5;--blush:#f3e6dc;--rose:#d9bcae;--gold:#b79765;--ink:#786452;--soft:#ead9cb}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#eadbd0;color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+button{font:inherit}
+.cover{min-height:100svh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at center,#fff8f0 0,#e9d8ca 75%)}
+.envelope-area{width:min(88vw,390px);text-align:center}
+.envelope{height:520px;max-height:70vh;min-height:390px;position:relative;perspective:1000px;filter:drop-shadow(0 20px 24px #765b4733);cursor:pointer}
+.env-back{position:absolute;inset:0;background:linear-gradient(135deg,#fffaf5,#ead9cc);border:1px solid #d8c3b1;border-radius:5px;overflow:hidden}
+.env-back:before,.env-back:after{content:"";position:absolute;inset:0;background:linear-gradient(35deg,transparent 49.6%,#dfcbbc 50%,transparent 50.5%),linear-gradient(145deg,transparent 49.6%,#e3d1c3 50%,transparent 50.5%)}
+.env-card{position:absolute;left:7%;right:7%;top:8%;height:80%;background:#fffaf4;border:1px solid #d7c0aa;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform 1.2s .3s;box-shadow:0 3px 12px #9b765522}
+.env-card:before{content:"";position:absolute;inset:9px;border:1px solid #dfcbb7}
+.initials{font-size:37px;color:var(--gold);font-style:italic;letter-spacing:5px}
+.tinyline{width:65px;height:1px;background:var(--gold);margin:18px auto}
+.env-front{position:absolute;inset:0;background:linear-gradient(145deg,transparent 49.5%,#f0e1d6 50%,#e8d5c7 100%);clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,0 100%);border-radius:5px}
+.env-flap{position:absolute;inset:0;background:#f8eee7;clip-path:polygon(0 0,100% 0,50% 53%);transform-origin:top;transition:transform 1s;z-index:3;border-top:1px solid #dfcaba}
+.seal{position:absolute;z-index:4;left:50%;top:48%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#f7e9cf,#b79560);border:3px double #f8ead4;color:#fff9ef;font-size:25px;box-shadow:0 3px 9px #80603b55;transition:opacity .4s}
+.open .env-flap{transform:rotateX(180deg)}
+.open .env-card{transform:translateY(-52%)}
+.open .seal{opacity:0}
+.cover-note{margin:18px 0 0;letter-spacing:3px;font-size:11px;color:#94785d}
+.cover-sub{font-size:13px;font-style:italic;margin-top:8px;color:#aa927c}
+.invitation{display:none;background:var(--paper);max-width:520px;margin:0 auto;box-shadow:0 0 40px #6b4b3322;overflow:hidden}
+.invitation.visible{display:block;animation:fade .9s ease}
+@keyframes fade{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.section{padding:48px 27px;text-align:center;position:relative}
+.section:before{content:"";position:absolute;inset:12px;border:1px solid #e5d5c5;pointer-events:none}
+.eyebrow{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:#aa8b66}
+.names{font-size:clamp(38px,10vw,55px);line-height:1.1;font-weight:normal;color:#a88a62;margin:22px 0 10px}
+.and{font-size:22px;font-style:italic;color:#c4a77f}
+.intro{font-size:14px;line-height:1.9;max-width:330px;margin:18px auto}
+.hero{width:100%;height:390px;object-fit:cover;display:block;margin:25px auto 0;border:7px solid white;box-shadow:0 5px 18px #92765b22}
+.date-line{font-size:14px;letter-spacing:2px;margin-top:22px;color:#987a56}
+.ornament{color:#c1a27b;font-size:24px;margin:12px 0}
+.section-title{font-size:30px;font-weight:normal;color:#a88a62;margin:12px 0}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0}
+.detail{padding:18px 8px;background:#f7eee7;border:1px solid #eadbce}
+.detail b{display:block;font-size:12px;letter-spacing:2px;font-weight:normal;margin-bottom:9px;color:#a38663}
+.detail span{font-size:14px;line-height:1.7}
+.count{display:flex;justify-content:center;gap:8px;margin:22px auto}
+.count div{min-width:62px;background:#f5ebe2;padding:12px 5px}
+.count strong{display:block;font-size:25px;font-weight:normal;color:#a38663}
+.count small{font-size:9px;letter-spacing:1px}
+.photo-wide{width:100%;height:250px;object-fit:cover;margin:20px 0}
+.mapbtn,.musicbtn{border:1px solid #b99a70;background:transparent;color:#8b7154;padding:12px 20px;letter-spacing:1px;margin:8px 3px;cursor:pointer}
+.musicbtn{background:#b99a70;color:white}
+.footer{font-style:italic;font-size:14px;line-height:1.8}
+.footer-heart{color:#c39a83;font-size:24px}
+@media(min-width:700px){.invitation{margin:28px auto;border-radius:3px}.cover{min-height:100vh}}
+</style>
 </head>
-<body class="locked">
+<body>
 
-  <div class="bg-ambient">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
-  </div>
+<div class="cover" id="cover">
+<div class="envelope-area">
+<div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Taklifnomani ochish">
+<div class="env-back"></div>
+<div class="env-card">
+<div class="eyebrow">Wedding invitation</div>
+<div class="initials">J <span style="font-size:19px">&</span> M</div>
+<div class="tinyline"></div>
+<div class="eyebrow">Javohir & Madina</div>
+</div>
+<div class="env-front"></div>
+<div class="env-flap"></div>
+<div class="seal">J&M</div>
+</div>
+<div class="cover-note">TAKLIFNOMANI OCHISH UCHUN BOSING</div>
+<div class="cover-sub">With love, Javohir & Madina</div>
+</div>
+</div>
 
-  <div class="cover-screen" id="coverScreen">
-    <div class="cover-frame">
-      <div class="cover-subtitle" data-i18n="coverSubtitle">Nikoh oqshomiga taklifnoma</div>
-      <h1 class="cover-names">Mumtozbek &amp; Sevinch</h1>
-      <div class="cover-date">10 · 01 · 2027</div>
-      <button class="wax-seal-btn" id="openBtn" aria-label="Open">
-        <div class="wax-seal-inner">
-          <span class="seal-monogram">M&amp;S</span>
-          <span class="seal-heart">♡</span>
-        </div>
-      </button>
-    </div>
-  </div>
+<main class="invitation" id="invitation">
+<section class="section">
+<div class="eyebrow">Together with our families</div>
+<div class="ornament">❦</div>
+<div class="eyebrow">You are joyfully invited to celebrate</div>
+<h1 class="names">Javohir<br><span class="and">&</span><br>Madina</h1>
+<p class="intro">Hayotimizning eng go‘zal sahifasi boshlanayotgan ushbu kunda quvonchimizga sherik bo‘lishingizni chin qalbimizdan istaymiz.</p>
+<img class="hero" src="couple.jpg" alt="Kelin va kuyov">
+<div class="date-line" id="heroDate">10 · JANUARY · 2027</div>
+</section>
 
-  <div class="top-bar">
-    <button class="pill-btn" id="musicBtn" type="button">
-      <span id="musicIcon">♪</span>
-      <span data-i18n="musicLabel">Musiqa</span>
-    </button>
-    <div class="lang-switch">
-      <button class="lang-btn active" data-lang="uz" type="button">UZ</button>
-      <button class="lang-btn" data-lang="ru" type="button">RU</button>
-    </div>
-  </div>
+<section class="section">
+<div class="eyebrow">Save the date</div>
+<div class="ornament">✧</div>
+<h2 class="section-title">The Date</h2>
+<p class="intro">Sizni ushbu unutilmas kunimizda kutib qolamiz.</p>
+<div class="detail-grid">
+<div class="detail"><b>DATE</b><span id="dateText">10-yanvar, 2027</span></div>
+<div class="detail"><b>TIME</b><span id="timeText">18:00</span></div>
+</div>
+<div class="eyebrow">Countdown</div>
+<div class="count">
+<div><strong id="days">00</strong><small>DAYS</small></div>
+<div><strong id="hours">00</strong><small>HOURS</small></div>
+<div><strong id="minutes">00</strong><small>MINUTES</small></div>
+<div><strong id="seconds">00</strong><small>SECONDS</small></div>
+</div>
+</section>
 
-  <main class="invitation-wrapper">
+<section class="section">
+<div class="eyebrow">We will be waiting for you</div>
+<div class="ornament">❦</div>
+<h2 class="section-title">The Venue</h2>
+<p class="intro"><b id="venueName">To‘yxona nomi</b><br><span id="venueAddress">Manzil keyin kiritiladi</span></p>
+<button class="mapbtn" id="mapBtn">MANZILNI KO‘RISH</button>
+<img class="photo-wide" src="couple.jpg" alt="Javohir va Madina">
+</section>
 
-    <section class="card visible">
-      <div class="eyebrow" data-i18n="heroEyebrow">Bizning eng go‘zal kunimiz</div>
-      <h2 class="hero-names">Mumtozbek &amp; Sevinch</h2>
-      <div class="hero-date-badge">10 · 01 · 2027</div>
-      <div class="divider">❀</div>
-      <h3 class="section-title" data-i18n="inviteHeading">Nikoh oqshomimizga taklif qilamiz</h3>
-      <p class="hero-text" data-i18n="inviteBody">
-        Aziz va qadrli mehmonimiz! Hayotimizning eng baxtli kunida sizni yonimizda ko‘rish biz uchun katta baxt. Sizning samimiy tabassumingiz, duolaringiz va ezgu tilaklaringiz ushbu kunimizga yanada fayz bag‘ishlaydi.
-      </p>
-    </section>
+<section class="section">
+<div class="eyebrow">With love</div>
+<div class="ornament">♡</div>
+<h2 class="section-title">Javohir & Madina</h2>
+<p class="footer">Sizni baxtimizga sherik bo‘lishingizni intiqlik bilan kutamiz.</p>
+<div class="footer-heart">♥</div>
+<button class="musicbtn" id="musicBtn">♫ Musiqani yoqish</button>
+</section>
 
-    <section class="card">
-      <div class="eyebrow" data-i18n="saveTheDate">Sanani eslab qoling</div>
-      <div class="cal-month" data-i18n="calMonth">Yanvar, 2027</div>
-      <div class="cal-grid" id="calendarGrid"></div>
-      <div class="divider">♡</div>
-      <p class="hero-text" style="margin-top: 8px;" data-i18n="weddingDateText">
-        10-yanvar, 2027-yil · Yakshanba · Soat 18:00
-      </p>
-    </section>
+<audio id="music" src="music.mp3" loop></audio>
+</main>
 
-    <section class="card">
-      <div class="eyebrow" data-i18n="venueEyebrow">Manzil</div>
-      <h3 class="section-title" data-i18n="venueHeading">Tantana o‘tkaziladigan joy</h3>
-      <div class="venue-name">«Navro‘z»</div>
-      <div class="venue-sub" data-i18n="venueSub">Tantanalar saroyi · Soat 18:00</div>
-      <div class="map-buttons">
-        <a class="map-btn primary" href="https://maps.google.com/?q=Navroz+tantanalar+saroyi" target="_blank" rel="noopener">Google Maps ↗</a>
-        <a class="map-btn secondary" href="https://yandex.com/maps/?text=Navroz+tantanalar+saroyi" target="_blank" rel="noopener">Yandex Maps ↗</a>
-      </div>
-    </section>
+<script>
+// TO‘Y MA’LUMOTLARI: shu qiymatlarni o‘zgartiring
+const wedding={
+date:'2027-01-10T18:00:00',
+dateText:'10-yanvar, 2027',
+time:'18:00',
+venue:'To‘yxona nomi',
+address:'Manzil keyin kiritiladi',
+mapUrl:''
+};
 
-    <section class="card">
-      <div class="eyebrow" data-i18n="countdownEyebrow">Vaqt hisobi</div>
-      <h3 class="section-title" data-i18n="countdownHeading">Baxtli kunimizgacha</h3>
-      <div class="countdown-grid">
-        <div class="count-box">
-          <div class="count-num" id="days">00</div>
-          <div class="count-label" data-i18n="lblDays">Kun</div>
-        </div>
-        <div class="count-box">
-          <div class="count-num" id="hours">00</div>
-          <div class="count-label" data-i18n="lblHours">Soat</div>
-        </div>
-        <div class="count-box">
-          <div class="count-num" id="minutes">00</div>
-          <div class="count-label" data-i18n="lblMinutes">Daqiqa</div>
-        </div>
-        <div class="count-box">
-          <div class="count-num" id="seconds">00</div>
-          <div class="count-label" data-i18n="lblSeconds">Soniya</div>
-        </div>
-      </div>
-    </section>
+document.getElementById('dateText').textContent=wedding.dateText;
+document.getElementById('timeText').textContent=wedding.time;
+document.getElementById('venueName').textContent=wedding.venue;
+document.getElementById('venueAddress').textContent=wedding.address;
+document.getElementById('heroDate').textContent=wedding.dateText.toUpperCase();
 
-    <footer class="footer-minimal">
-      <button class="scroll-top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="Top">↑</button>
-      <div class="brand-tag">
-        Created by <a href="https://instagram.com/sada.invite.uz" target="_blank" rel="noopener">@sada.invite.uz</a>
-      </div>
-    </footer>
+function openInvite(){
+const e=document.getElementById('envelope');
+if(e.classList.contains('open'))return;
+e.classList.add('open');
+setTimeout(()=>{
+document.getElementById('cover').style.display='none';
+document.getElementById('invitation').classList.add('visible');
+},1200);
+}
 
-  </main>
+document.getElementById('envelope').addEventListener('click',openInvite);
+document.getElementById('envelope').addEventListener('keydown',e=>{
+if(e.key==='Enter'||e.key===' '){
+e.preventDefault();
+openInvite();
+}
+});
 
-  <script>
-    const translations = {
-      uz: {
-        coverSubtitle: "Nikoh oqshomiga taklifnoma",
-        musicLabel: "Musiqa",
-        heroEyebrow: "Bizning eng go‘zal kunimiz",
-        inviteHeading: "Nikoh oqshomimizga taklif qilamiz",
-        inviteBody: "Aziz va qadrli mehmonimiz! Hayotimizning eng baxtli kunida sizni yonimizda ko‘rish biz uchun katta baxt. Sizning samimiy tabassumingiz, duolaringiz va ezgu tilaklaringiz ushbu kunimizga yanada fayz bag‘ishlaydi.",
-        saveTheDate: "Sanani eslab qoling",
-        calMonth: "Yanvar, 2027",
-        weddingDateText: "10-yanvar, 2027-yil · Yakshanba · Soat 18:00",
-        venueEyebrow: "Manzil",
-        venueHeading: "Tantana o‘tkaziladigan joy",
-        venueSub: "Tantanalar saroyi · Soat 18:00",
-        countdownEyebrow: "Vaqt hisobi",
-        countdownHeading: "Baxtli kunimizgacha",
-        lblDays: "Kun",
-        lblHours: "Soat",
-        lblMinutes: "Daqiqa",
-        lblSeconds: "Soniya",
-        weekdays: ["Du", "Se", "Ch", "Pa", "Ju", "Sh", "Ya"]
-      },
-      ru: {
-        coverSubtitle: "Приглашение на свадьбу",
-        musicLabel: "Музыка",
-        heroEyebrow: "Наш самый прекрасный день",
-        inviteHeading: "Приглашаем на нашу свадьбу",
-        inviteBody: "Дорогие наши родные и близкие! В этот самый счастливый день нашей жизни мы будем бесконечно рады видеть вас рядом. Ваши искренние улыбки и тёплые пожелания сделают наш праздник особенным.",
-        saveTheDate: "Сохраните дату",
-        calMonth: "Январь, 2027",
-        weddingDateText: "10 января 2027 года · Воскресенье · 18:00",
-        venueEyebrow: "Место проведения",
-        venueHeading: "Ждём вас по адресу",
-        venueSub: "Банкетный зал · Начало в 18:00",
-        countdownEyebrow: "Считаем мгновения",
-        countdownHeading: "До нашей свадьбы осталось",
-        lblDays: "Дней",
-        lblHours: "Часов",
-        lblMinutes: "Минут",
-        lblSeconds: "Секунд",
-        weekdays: ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"]
-      }
-    };
+const target=new Date(wedding.date).getTime();
 
-    let currentLang = "uz";
+function tick(){
+let n=Math.max(0,target-Date.now());
+[['days',86400000],['hours',3600000],['minutes',60000],['seconds',1000]].forEach(([id,unit],i)=>{
+let v=i===0?Math.floor(n/unit):Math.floor(n/unit)%(i===1?24:60);
+document.getElementById(id).textContent=String(v).padStart(2,'0');
+});
+}
+tick();
+setInterval(tick,1000);
 
-    function renderCalendar(lang) {
-      const grid = document.getElementById("calendarGrid");
-      grid.innerHTML = "";
-      translations[lang].weekdays.forEach(w => {
-        const el = document.createElement("div");
-        el.className = "cal-weekday";
-        el.textContent = w;
-        grid.appendChild(el);
-      });
+document.getElementById('musicBtn').addEventListener('click',async()=>{
+const a=document.getElementById('music');
+const b=document.getElementById('musicBtn');
+if(a.paused){
+try{
+await a.play();
+b.textContent='Ⅱ Musiqani to‘xtatish';
+}catch(e){
+b.textContent='music.mp3 faylini qo‘shing';
+}
+}else{
+a.pause();
+b.textContent='♫ Musiqani yoqish';
+}
+});
 
-      const prevDays = [28, 29, 30, 31];
-      prevDays.forEach(d => {
-        const el = document.createElement("div");
-        el.className = "cal-day muted";
-        el.textContent = d;
-        grid.appendChild(el);
-      });
-
-      for (let d = 1; d <= 31; d++) {
-        const el = document.createElement("div");
-        el.className = "cal-day" + (d === 10 ? " wedding-day" : "");
-        el.textContent = d;
-        grid.appendChild(el);
-      }
-    }
-
-    function setLanguage(lang) {
-      currentLang = lang;
-      document.querySelectorAll(".lang-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.lang === lang);
-      });
-      document.querySelectorAll("[data-i18n]").forEach(el => {
-        const key = el.dataset.i18n;
-        if (translations[lang][key]) {
-          el.textContent = translations[lang][key];
-        }
-      });
-      renderCalendar(lang);
-    }
-
-    document.querySelectorAll(".lang-btn").forEach(btn => {
-      btn.addEventListener("click", () => setLanguage(btn.dataset.lang));
-    });
-
-    let audioCtx = null;
-    let musicPlaying = false;
-    let musicInterval = null;
-    const notes = [261.63, 329.63, 392.00, 493.88, 523.25, 493.88, 392.00, 329.63];
-    let noteIdx = 0;
-
-    function playNote() {
-      if (!audioCtx || !musicPlaying) return;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(notes[noteIdx % notes.length], audioCtx.currentTime);
-      gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.055, audioCtx.currentTime + 0.15);
-      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.8);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + 1.9);
-      noteIdx++;
-    }
-
-    function toggleMusic(forcePlay = false) {
-      if (!audioCtx) {
-        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      }
-      if (audioCtx.state === "suspended") {
-        audioCtx.resume();
-      }
-      if (forcePlay && musicPlaying) return;
-
-      musicPlaying = forcePlay ? true : !musicPlaying;
-      const icon = document.getElementById("musicIcon");
-      if (musicPlaying) {
-        icon.textContent = "♫";
-        playNote();
-        musicInterval = setInterval(playNote, 1200);
-      } else {
-        icon.textContent = "♪";
-        clearInterval(musicInterval);
-      }
-    }
-
-    document.getElementById("musicBtn").addEventListener("click", () => toggleMusic(false));
-
-    document.getElementById("openBtn").addEventListener("click", () => {
-      document.getElementById("coverScreen").classList.add("opened");
-      document.body.classList.remove("locked");
-      toggleMusic(true);
-    });
-
-    const targetDate = new Date("2027-01-10T18:00:00+05:00").getTime();
-
-    function updateCountdown() {
-      const now = new Date().getTime();
-      const diff = Math.max(0, targetDate - now);
-      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const m = Math.floor((diff / (1000 * 60)) % 60);
-      const s = Math.floor((diff / 1000) % 60);
-
-      document.getElementById("days").textContent = String(d).padStart(2, "0");
-      document.getElementById("hours").textContent = String(h).padStart(2, "0");
-      document.getElementById("minutes").textContent = String(m).padStart(2, "0");
-      document.getElementById("seconds").textContent = String(s).padStart(2, "0");
-    }
-
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-        }
-      });
-    }, { threshold: 0.15 });
-
-    document.querySelectorAll(".card").forEach(card => observer.observe(card));
-
-    renderCalendar("uz");
-  </script>
+document.getElementById('mapBtn').addEventListener('click',()=>{
+if(wedding.mapUrl)window.open(wedding.mapUrl,'_blank');
+else alert('To‘yxona manzili hali kiritilmagan');
+});
+</script>
 </body>
 </html>
