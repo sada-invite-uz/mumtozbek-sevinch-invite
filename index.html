@@ -285,4 +285,167 @@
 
   <!-- 1. Konvert -->
   <div id="envelope-screen">
-    <div class="
+    <div class="envelope" id="envelope" onclick="openInvite()">
+      <div class="envelope-glow"></div>
+      <div class="flap-top"></div>
+      <div class="wax-seal">D&amp;A</div>
+    </div>
+    <div class="tap-hint">Ochish uchun bosing</div>
+  </div>
+
+  <!-- 2. Asosiy kontent -->
+  <main class="invite-container">
+    <section class="arch-hero">
+      <div class="arch-frame">
+        <div class="eyebrow">Nikoh marosimiga taklifnoma</div>
+        <div class="couple-names">Daanish &amp; Adeena</div>
+        <!-- O'zingizning rasm URL manzilini qo'ying -->
+        <img class="hero-photo" src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80" alt="Juftlik rasmi" />
+        <p style="font-size: 18px; line-height: 1.5; margin: 0;">
+          Qadrli yaqinlarimiz, quvonchli kunimizda biz bilan birga bo‘ling.
+        </p>
+        <div class="scroll-cue">Pastga tushiring ↓</div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="scratch-title">The Date</h2>
+      <div class="scratch-sub">Sanani ko‘rish uchun katakchalarni ishqalang</div>
+      <div class="date-grid">
+        <div class="scratch-card">
+          <div class="date-value">10</div>
+          <div class="date-label">KUN</div>
+          <canvas class="scratch-layer" data-scratch></canvas>
+        </div>
+        <div class="scratch-card">
+          <div class="date-value">January</div>
+          <div class="date-label">OY</div>
+          <canvas class="scratch-layer" data-scratch></canvas>
+        </div>
+        <div class="scratch-card">
+          <div class="date-value">2027</div>
+          <div class="date-label">YIL</div>
+          <canvas class="scratch-layer" data-scratch></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="scratch-title">Marosim jadvali</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="time">18:00</div>
+          <div class="desc">Mehmonlarni kutib olish</div>
+        </div>
+        <div class="timeline-item">
+          <div class="time">18:30</div>
+          <div class="desc">Kelin-kuyovning kirib kelishi</div>
+        </div>
+        <div class="timeline-item">
+          <div class="time">19:30</div>
+          <div class="desc">Bayram dasturi va tabriklar</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="brand-footer">@sada.invite.uz</div>
+  </main>
+
+  <!-- Audio (o'zingizning .mp3 faylingizni qo'ying) -->
+  <audio id="bg-music" loop preload="none">
+    <source src="music.mp3" type="audio/mpeg" />
+  </audio>
+  <button class="audio-btn" id="audio-btn" onclick="toggleAudio()" aria-label="Musiqa">❚❚</button>
+
+  <script>
+    const audio = document.getElementById('bg-music');
+    const audioBtn = document.getElementById('audio-btn');
+    let isPlaying = false;
+
+    function openInvite() {
+      const env = document.getElementById('envelope');
+      const screen = document.getElementById('envelope-screen');
+      env.classList.add('glowing');
+      setTimeout(() => env.classList.add('open'), 260);
+      setTimeout(() => screen.classList.add('opened'), 1150);
+
+      audio.play().then(() => {
+        isPlaying = true;
+        audioBtn.textContent = '❚❚';
+      }).catch(() => {
+        audioBtn.textContent = '▶';
+      });
+    }
+
+    function toggleAudio() {
+      if (isPlaying) {
+        audio.pause();
+        isPlaying = false;
+        audioBtn.textContent = '▶';
+      } else {
+        audio.play().then(() => {
+          isPlaying = true;
+          audioBtn.textContent = '❚❚';
+        }).catch(() => {});
+      }
+    }
+
+    // Touch / Mouse Scratch-to-Reveal
+    document.querySelectorAll('canvas[data-scratch]').forEach((canvas) => {
+      const ctx = canvas.getContext('2d');
+      let isDrawing = false;
+      let cleared = false;
+
+      function resize() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        canvas.width = rect.width;
+        canvas.height = rect.height;
+        const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+        grad.addColorStop(0, '#f3dec9');
+        grad.addColorStop(0.5, '#e2be9b');
+        grad.addColorStop(1, '#cfa37c');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+      }
+
+      function getPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return { x: clientX - rect.left, y: clientY - rect.top };
+      }
+
+      function scratch(e) {
+        if (!isDrawing || cleared) return;
+        e.preventDefault();
+        const { x, y } = getPos(e);
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.beginPath();
+        ctx.arc(x, y, 20, 0, Math.PI * 2);
+        ctx.fill();
+
+        const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+        let transparent = 0;
+        for (let i = 3; i < pixels.length; i += 16) {
+          if (pixels[i] < 128) transparent++;
+        }
+        const total = pixels.length / 16;
+        if (transparent / total > 0.48) {
+          cleared = true;
+          canvas.classList.add('done');
+        }
+      }
+
+      resize();
+      window.addEventListener('resize', resize);
+
+      canvas.addEventListener('pointerdown', () => (isDrawing = true));
+      window.addEventListener('pointerup', () => (isDrawing = false));
+      canvas.addEventListener('pointermove', scratch);
+      canvas.addEventListener('touchstart', () => (isDrawing = true), { passive: false });
+      canvas.addEventListener('touchmove', scratch, { passive: false });
+      canvas.addEventListener('touchend', () => (isDrawing = false));
+    });
+  </script>
+</body>
+</html>
