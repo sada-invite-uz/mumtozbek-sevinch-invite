@@ -2,528 +2,520 @@
 <html lang="uz">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Javohir &amp; Madina — Taklifnoma</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taklifnoma — @sada.invite.uz</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
   <style>
     :root {
-      --paper: #f3eee8;
-      --paper-2: #ece5dc;
-      --sage: #7d8d7b;
-      --sage-dark: #5f6e5e;
-      --ink: #3c3a36;
-      --muted: #7c776e;
-      --line: rgba(60, 58, 54, 0.16);
+      --bg-cream: #faf6f0;
+      --paper: #fffdf9;
+      --envelope-front: #e8ded1;
+      --envelope-flap: #dfd2c1;
+      --envelope-dark: #cbbba6;
+      --gold: #b89552;
+      --seal-color: #9e3d47;
+      --text-dark: #3a322c;
+      --text-muted: #7a6f66;
     }
 
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-
-    html, body {
+    * {
       margin: 0;
       padding: 0;
-      background: #171614;
-      color: var(--ink);
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      scroll-behavior: smooth;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-dark);
       overflow-x: hidden;
-    }
-
-    /* Tabiiy qog'oz donadorligi (SVG noise) */
-    .paper-grain::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 5;
-      opacity: 0.055;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    }
-
-    .phone-frame {
-      position: relative;
-      max-width: 430px;
-      margin: 0 auto;
       min-height: 100vh;
-      background: var(--paper);
-      box-shadow: 0 24px 80px rgba(0,0,0,0.55);
-      overflow: hidden;
     }
 
-    /* Konvert (Kirish ekrani) */
-    #seal-screen {
+    body.locked {
+      overflow: hidden;
+      height: 100vh;
+    }
+
+    /* ========== KONVERT EKRANI ========== */
+    .envelope-screen {
       position: fixed;
       inset: 0;
-      z-index: 40;
-      max-width: 430px;
-      margin: 0 auto;
-      background: linear-gradient(180deg, #f5f0ea 0%, #eae2d7 100%);
+      background: radial-gradient(circle at center, #fdfaf5 0%, #ebe1d3 100%);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      transition: opacity 0.85s ease, visibility 0.85s ease;
+      z-index: 1000;
+      transition: opacity 0.9s ease, visibility 0.9s ease;
     }
-    #seal-screen.hide {
+
+    .envelope-screen.hidden {
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
     }
 
-    .env-crease-top {
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 54%;
-      background: linear-gradient(180deg, #efe8de 0%, #e4dbd0 100%);
-      clip-path: polygon(0 0, 100% 0, 50% 100%);
-      box-shadow: 0 10px 24px rgba(0,0,0,0.06);
-      transform-origin: top center;
-      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    #seal-screen.opening .env-crease-top {
-      transform: rotateX(140deg);
+    .envelope-wrapper {
+      position: relative;
+      width: min(90vw, 380px);
+      height: min(62vw, 260px);
+      cursor: pointer;
+      perspective: 1200px;
     }
 
-    .wax-btn {
+    .envelope {
       position: relative;
+      width: 100%;
+      height: 100%;
+      background: var(--envelope-dark);
+      border-radius: 6px;
+      box-shadow: 0 20px 50px rgba(58, 50, 44, 0.22);
+    }
+
+    /* Konvert ichidagi qog'oz */
+    .letter-preview {
+      position: absolute;
+      left: 5%;
+      right: 5%;
+      bottom: 5%;
+      height: 88%;
+      background: var(--paper);
+      border-radius: 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.45s;
       z-index: 2;
-      width: 112px;
-      height: 112px;
+    }
+
+    .letter-preview h2 {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(28px, 8vw, 38px);
+      color: var(--gold);
+      font-weight: 400;
+    }
+
+    .letter-preview p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-top: 6px;
+      color: var(--text-muted);
+    }
+
+    /* Oldi cho'ntak qismlari */
+    .envelope-front {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .envelope-front::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--envelope-front);
+      clip-path: polygon(0 0, 50% 52%, 100% 0, 100% 100%, 0 100%);
+      border-radius: 0 0 6px 6px;
+    }
+
+    /* Yuqori qopqoq */
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 55%;
+      background: var(--envelope-flap);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 4;
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.08));
+    }
+
+    /* Mumli muhr */
+    .wax-seal {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 68px;
+      height: 68px;
       border-radius: 50%;
-      border: 1px solid rgba(255,255,255,0.7);
-      background:
-        radial-gradient(circle at 35% 30%, #ffffff 0%, #f1ece6 58%, #d9d0c5 100%);
-      box-shadow:
-        0 14px 28px rgba(58, 50, 42, 0.16),
-        inset 0 2px 5px rgba(255,255,255,0.9),
-        inset 0 -4px 10px rgba(90, 78, 66, 0.18);
-      cursor: pointer;
+      background: radial-gradient(circle at 30% 30%, #b8535d, var(--seal-color) 70%, #72272f);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.28), inset 0 2px 5px rgba(255,255,255,0.25);
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: transform 0.35s ease, box-shadow 0.45s ease;
-    }
-    .wax-btn:active { transform: scale(0.95); }
-    #seal-screen.opening .wax-btn {
-      box-shadow: 0 0 48px 18px rgba(255, 250, 240, 0.95);
-      transform: scale(1.12);
-    }
-
-    .seal-label {
-      margin-top: 22px;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 10px;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--muted);
-      z-index: 2;
-    }
-
-    /* Yuqori o'ng til tugmasi */
-    .lang-pill {
-      position: sticky;
-      top: 14px;
-      float: right;
-      margin: 14px 14px 0 0;
-      z-index: 20;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 4px 8px;
-      border-radius: 8px;
-      background: rgba(243, 238, 232, 0.92);
-      border: 1px solid var(--line);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 10px;
+      color: #f8e8d0;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
       font-weight: 600;
-      letter-spacing: 0.08em;
-      cursor: pointer;
+      letter-spacing: 1px;
+      z-index: 5;
+      transition: transform 0.4s ease, opacity 0.4s ease;
+      border: 2px solid rgba(255,255,255,0.2);
+      animation: pulse 2.2s infinite;
     }
 
-    /* Pastki o'ng audio tugmasi */
-    .audio-fab {
-      position: fixed;
-      right: max(16px, calc(50% - 198px));
-      bottom: 20px;
-      z-index: 30;
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      border: 1px solid var(--line);
-      background: rgba(243, 238, 232, 0.92);
-      color: var(--ink);
-      font-size: 14px;
-      cursor: pointer;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.14);
+    @keyframes pulse {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); }
+      50% { transform: translate(-50%, -50%) scale(1.06); }
     }
 
-    /* Botanika burchak bezagi */
-    .botanical-corner {
-      position: absolute;
-      width: 150px;
-      height: 220px;
-      pointer-events: none;
-      opacity: 0.72;
+    .tap-hint {
+      margin-top: 28px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      letter-spacing: 1.5px;
+      color: var(--text-muted);
+      transition: opacity 0.4s ease;
     }
-    .botanical-corner.tl { top: 0; left: 0; }
-    .botanical-corner.tr { top: 0; right: 0; transform: scaleX(-1); }
-    .botanical-corner.bl { bottom: 0; left: 0; transform: scaleY(-1); }
-    .botanical-corner.br { bottom: 0; right: 0; transform: scale(-1); }
 
-    section {
-      position: relative;
-      padding: 54px 24px;
-      text-align: center;
+    /* Ochilish holati */
+    .envelope-wrapper.open .wax-seal {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.5);
+      animation: none;
+    }
+
+    .envelope-wrapper.open .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    .envelope-wrapper.open .letter-preview {
+      transform: translateY(-58%);
+    }
+
+    .envelope-wrapper.open + .tap-hint {
+      opacity: 0;
+    }
+
+    /* ========== ASOSIY TAKLIFNOMA SAHIFASI ========== */
+    .main-content {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 20px 60px;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 1s ease, transform 1s ease;
+    }
+
+    .main-content.visible {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     .hero {
-      padding-top: 96px;
-      padding-bottom: 64px;
-      min-height: 78vh;
+      min-height: 92vh;
       display: flex;
       flex-direction: column;
+      align-items: center;
       justify-content: center;
-      border-bottom: 1px solid var(--line);
+      text-align: center;
+      padding: 50px 10px;
     }
 
-    .kicker {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 10px;
-      letter-spacing: 0.24em;
+    .eyebrow {
+      font-size: 12px;
+      letter-spacing: 4px;
       text-transform: uppercase;
-      color: var(--muted);
+      color: var(--gold);
       margin-bottom: 18px;
     }
 
     .names {
-      font-size: 54px;
-      font-weight: 400;
-      line-height: 1.02;
-      letter-spacing: 0.02em;
-      color: var(--ink);
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(48px, 13vw, 76px);
+      color: var(--text-dark);
+      line-height: 1.15;
+      margin-bottom: 20px;
     }
-    .amp {
+
+    .names span {
       display: block;
-      font-style: italic;
-      font-size: 28px;
-      color: var(--muted);
-      margin: 6px 0;
+      font-size: 0.65em;
+      color: var(--gold);
+      margin: 4px 0;
     }
 
     .hero-date {
-      margin-top: 26px;
-      font-size: 18px;
-      letter-spacing: 0.08em;
-      color: var(--ink);
-    }
-    .hero-venue {
-      margin-top: 6px;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 10px;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--muted);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      letter-spacing: 3px;
+      color: var(--text-muted);
+      border-top: 1px solid rgba(184, 149, 82, 0.35);
+      border-bottom: 1px solid rgba(184, 149, 82, 0.35);
+      padding: 12px 28px;
+      margin-top: 10px;
     }
 
-    /* Countdown karta */
     .card {
-      background: #f8f4ef;
-      border: 1px solid var(--line);
-      padding: 28px 18px;
+      background: var(--paper);
+      border: 1px solid rgba(184, 149, 82, 0.25);
+      border-radius: 16px;
+      padding: 36px 24px;
+      margin-bottom: 28px;
+      text-align: center;
+      box-shadow: 0 12px 35px rgba(58, 50, 44, 0.05);
     }
-    .cd-row {
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 32px;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 14px;
+    }
+
+    .divider {
+      width: 50px;
+      height: 1px;
+      background: var(--gold);
+      margin: 0 auto 20px;
+    }
+
+    .invite-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      line-height: 1.65;
+      color: var(--text-muted);
+    }
+
+    /* Countdown */
+    .countdown {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      margin-top: 18px;
-    }
-    .cd-val { font-size: 32px; font-weight: 500; line-height: 1; }
-    .cd-lbl {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 9px;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-top: 6px;
-    }
-
-    /* Sage-yashil Wedding Day banner */
-    .sage-banner {
-      background: var(--sage);
-      color: #f6f4f0;
-      padding: 54px 24px;
-    }
-    .sage-banner .title {
-      font-size: 40px;
-      font-weight: 400;
-      margin: 0;
-    }
-    .sage-banner .sub {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 10px;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      opacity: 0.88;
-      margin-top: 8px;
-    }
-
-    /* Xarita tugmalari */
-    .map-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-top: 18px;
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 12px 10px;
-      text-decoration: none;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      border: 1px solid var(--ink);
-      color: var(--ink);
-      background: transparent;
-    }
-    .btn.solid {
-      background: var(--sage-dark);
-      border-color: var(--sage-dark);
-      color: #f7f5f2;
+      margin-top: 24px;
     }
 
-    /* Timeline */
-    .schedule {
-      max-width: 300px;
-      margin: 16px auto 0;
-      border-left: 1px solid var(--line);
-      padding-left: 20px;
-      text-align: left;
+    .time-box {
+      background: var(--bg-cream);
+      border-radius: 12px;
+      padding: 14px 6px;
+      border: 1px solid rgba(184, 149, 82, 0.2);
     }
-    .slot { margin-bottom: 24px; }
-    .slot-time { font-size: 20px; letter-spacing: 0.08em; }
-    .slot-name {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 10px;
-      letter-spacing: 0.2em;
+
+    .time-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(24px, 6vw, 34px);
+      font-weight: 600;
+      color: var(--gold);
+    }
+
+    .time-label {
+      font-size: 11px;
       text-transform: uppercase;
-      color: var(--muted);
+      letter-spacing: 1px;
+      color: var(--text-muted);
       margin-top: 4px;
     }
-    .slot-desc { font-size: 16px; color: var(--ink); margin-top: 4px; }
 
-    footer {
-      padding: 28px 16px 46px;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 10px;
-      letter-spacing: 0.2em;
+    /* Kun tartibi */
+    .timeline {
+      text-align: left;
+      max-width: 340px;
+      margin: 20px auto 0;
+    }
+
+    .timeline-item {
+      display: flex;
+      gap: 16px;
+      padding: 12px 0;
+      border-bottom: 1px dashed rgba(184, 149, 82, 0.3);
+    }
+
+    .timeline-item:last-child {
+      border-bottom: none;
+    }
+
+    .timeline-time {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--gold);
+      min-width: 65px;
+    }
+
+    .timeline-desc {
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--text-dark);
+    }
+
+    /* Tugmalar */
+    .btn {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 14px 30px;
+      background: var(--gold);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 30px;
+      font-size: 13px;
+      letter-spacing: 2px;
       text-transform: uppercase;
-      color: var(--muted);
-      border-top: 1px solid var(--line);
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn:hover {
+      opacity: 0.92;
+      transform: translateY(-2px);
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      color: var(--text-muted);
+      margin-top: 20px;
+    }
+
+    .footer a {
+      color: var(--gold);
+      text-decoration: none;
     }
   </style>
 </head>
-<body class="paper-grain">
-  <div class="phone-frame">
-    <!-- Til almashtirgich (UZ / RU) -->
-    <button class="lang-pill" id="lang-toggle" onclick="toggleLang()">🇺🇿 UZ</button>
+<body class="locked">
 
-    <!-- Muhrli konvert -->
-    <div id="seal-screen">
-      <div class="env-crease-top"></div>
-      <button class="wax-btn" onclick="openSeal()" aria-label="Open invitation">
-        <!-- Quritilgan gypsophila novdasi -->
-        <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
-          <path d="M18 48 C28 38, 38 26, 48 14" stroke="#6f6a60" stroke-width="1.3" stroke-linecap="round"/>
-          <path d="M27 37 L21 31 M34 29 L41 31 M39 23 L35 17" stroke="#7c776e" stroke-width="1.1"/>
-          <circle cx="20" cy="30" r="2.2" fill="#fff"/>
-          <circle cx="28" cy="24" r="2.4" fill="#fff"/>
-          <circle cx="42" cy="31" r="2.3" fill="#fff"/>
-          <circle cx="35" cy="16" r="2.2" fill="#fff"/>
-          <circle cx="47" cy="21" r="2" fill="#fff"/>
-        </svg>
-      </button>
-      <div class="seal-label" id="seal-text">MUHRNI BOSIB OCHING</div>
+  <!-- ========== KONVERT EKRANI ========== -->
+  <div class="envelope-screen" id="envelopeScreen">
+    <div class="envelope-wrapper" id="envelopeBtn">
+      <div class="envelope">
+        <div class="letter-preview">
+          <h2>Aziz &amp; Madina</h2>
+          <p>Sizni taklif qilamiz</p>
+        </div>
+        <div class="envelope-front"></div>
+        <div class="envelope-flap"></div>
+        <div class="wax-seal">A&amp;M</div>
+      </div>
     </div>
-
-    <!-- Hero -->
-    <section class="hero">
-      <svg class="botanical-corner tl" viewBox="0 0 150 220" fill="none">
-        <path d="M10 210 C18 130, 46 66, 128 14" stroke="#8b9787" stroke-width="1"/>
-        <ellipse cx="44" cy="128" rx="14" ry="5" transform="rotate(-38 44 128)" fill="#cfd6cb"/>
-        <ellipse cx="72" cy="76" rx="15" ry="5" transform="rotate(-48 72 76)" fill="#cfd6cb"/>
-        <circle cx="96" cy="42" r="3" fill="#fff"/>
-        <circle cx="58" cy="96" r="2.6" fill="#fff"/>
-      </svg>
-      <svg class="botanical-corner br" viewBox="0 0 150 220" fill="none">
-        <path d="M10 210 C18 130, 46 66, 128 14" stroke="#8b9787" stroke-width="1"/>
-        <ellipse cx="44" cy="128" rx="14" ry="5" transform="rotate(-38 44 128)" fill="#cfd6cb"/>
-        <ellipse cx="72" cy="76" rx="15" ry="5" transform="rotate(-48 72 76)" fill="#cfd6cb"/>
-      </svg>
-
-      <div class="kicker" id="t-kicker">BIZNING NIKOH KEVCHAMIZGA MARHAMAT</div>
-      <div class="names">
-        Javohir
-        <span class="amp">&amp;</span>
-        Madina
-      </div>
-      <div class="hero-date" id="t-date">14 Noyabr, 2026</div>
-      <div class="hero-venue">GRAND SAROY · ANDIJON</div>
-    </section>
-
-    <!-- Countdown -->
-    <section>
-      <div class="card">
-        <div class="kicker" style="margin-bottom:6px;" id="t-cd-kicker">HAYOTIMIZDAGI ENG BAXTLI KUNGA</div>
-        <div style="font-size:26px;" id="t-cd-title">Teskari sanoq</div>
-        <div class="cd-row">
-          <div><div class="cd-val" id="d">00</div><div class="cd-lbl" id="l-d">KUN</div></div>
-          <div><div class="cd-val" id="h">00</div><div class="cd-lbl" id="l-h">SOAT</div></div>
-          <div><div class="cd-val" id="m">00</div><div class="cd-lbl" id="l-m">DAQIQA</div></div>
-          <div><div class="cd-val" id="s">00</div><div class="cd-lbl" id="l-s">SONIYA</div></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Sage-yashil banner -->
-    <div class="sage-banner">
-      <h2 class="title" id="t-banner">Wedding Day</h2>
-      <div class="sub" id="t-banner-sub">14 NOYABR, 2026</div>
-    </div>
-
-    <!-- Manzil (Yandex & Google Maps) -->
-    <section>
-      <div class="card">
-        <div class="kicker" style="margin-bottom:6px;" id="t-loc-kicker">MANZIL</div>
-        <div style="font-size:24px;">Grand Saroy Tantanalar Majmuasi</div>
-        <div class="map-row">
-          <a class="btn solid" target="_blank" rel="noopener"
-             href="https://yandex.uz/maps/?text=Grand%20Saroy%20Andijon">Yandex Maps</a>
-          <a class="btn" target="_blank" rel="noopener"
-             href="https://www.google.com/maps/search/?api=1&query=Grand+Saroy+Andijon">Google Maps</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Timeline -->
-    <section>
-      <div class="kicker" id="t-sched-kicker">MAROSIM JADVALI</div>
-      <div class="schedule">
-        <div class="slot">
-          <div class="slot-time">15:15</div>
-          <div class="slot-name" id="s1-n">KUTIB OLISH</div>
-          <div class="slot-desc" id="s1-d">Mehmonlarning jamlanishi va fotosessiya.</div>
-        </div>
-        <div class="slot">
-          <div class="slot-time">16:30</div>
-          <div class="slot-name" id="s2-n">KIRIB KELISH</div>
-          <div class="slot-desc" id="s2-d">Javohir va Madinaning tantanali kirib kelishi.</div>
-        </div>
-        <div class="slot">
-          <div class="slot-time">18:00</div>
-          <div class="slot-name" id="s3-n">BAYRAM DASTURI</div>
-          <div class="slot-desc" id="s3-d">Kechki dastur, tabriklar va raqslar.</div>
-        </div>
-      </div>
-    </section>
-
-    <footer>@sada.invite.uz</footer>
+    <div class="tap-hint">Ochish uchun muhrni bosing</div>
   </div>
 
-  <audio id="bgm" loop preload="none">
-    <source src="music.mp3" type="audio/mpeg" />
-  </audio>
-  <button class="audio-fab" id="audio-fab" onclick="toggleAudio()" aria-label="Audio">🔇</button>
+  <!-- ========== ASOSIY SAHIFA ========== -->
+  <main class="main-content" id="mainContent">
+    <section class="hero">
+      <div class="eyebrow">Nikoh to‘yi taklifnomasi</div>
+      <h1 class="names">
+        Aziz
+        <span>&amp;</span>
+        Madina
+      </h1>
+      <div class="hero-date">20 . 08 . 2027</div>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">Hurmatli mehmonlar!</h2>
+      <div class="divider"></div>
+      <p class="invite-text">
+        Sizni hayotimizdagi eng baxtli va unutilmas kun — nikoh to‘yimiz munosabati bilan yozilgan dasturxonimizga chin dildan taklif qilamiz.
+      </p>
+
+      <div class="countdown" id="countdown">
+        <div class="time-box"><div class="time-num" id="days">00</div><div class="time-label">Kun</div></div>
+        <div class="time-box"><div class="time-num" id="hours">00</div><div class="time-label">Soat</div></div>
+        <div class="time-box"><div class="time-num" id="minutes">00</div><div class="time-label">Daqiqa</div></div>
+        <div class="time-box"><div class="time-num" id="seconds">00</div><div class="time-label">Soniya</div></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">Kun tartibi</h2>
+      <div class="divider"></div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-time">17:00</div>
+          <div class="timeline-desc">Mehmonlarni kutib olish va foto zona</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-time">18:00</div>
+          <div class="timeline-desc">Tantanali kirish va dasturxon boshlanishi</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-time">20:30</div>
+          <div class="timeline-desc">To‘y torti kesish va raqslar</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">Manzil</h2>
+      <div class="divider"></div>
+      <p class="invite-text">
+        <strong>"Grand Palace"</strong> to‘yxonasi<br>
+        Andijon shahri, Navoiy shoh ko‘chasi
+      </p>
+      <a class="btn" href="https://maps.google.com/?q=Andijan" target="_blank" rel="noopener">Xaritada ko‘rish</a>
+    </section>
+
+    <footer class="footer">
+      Tayyorlandi: <a href="https://instagram.com/sada.invite.uz" target="_blank" rel="noopener">@sada.invite.uz</a>
+    </footer>
+  </main>
 
   <script>
-    const TEXT = {
-      uz: {
-        btn: '🇺🇿 UZ',
-        seal: 'MUHRNI BOSIB OCHING',
-        kicker: 'BIZNING NIKOH KEVCHAMIZGA MARHAMAT',
-        date: '14 Noyabr, 2026',
-        cdKicker: 'HAYOTIMIZDAGI ENG BAXTLI KUNGA',
-        cdTitle: 'Teskari sanoq',
-        d: 'KUN', h: 'SOAT', m: 'DAQIQA', s: 'SONIYA',
-        bannerSub: '14 NOYABR, 2026',
-        locKicker: 'MANZIL',
-        schedKicker: 'MAROSIM JADVALI',
-        s1n: 'KUTIB OLISH', s1d: 'Mehmonlarning jamlanishi va fotosessiya.',
-        s2n: 'KIRIB KELISH', s2d: 'Javohir va Madinaning tantanali kirib kelishi.',
-        s3n: 'BAYRAM DASTURI', s3d: 'Kechki dastur, tabriklar va raqslar.'
-      },
-      ru: {
-        btn: '🇷🇺 RU',
-        seal: 'НАЖМИТЕ НА ПЕЧАТЬ',
-        kicker: 'ПРИГЛАШАЕМ НА НАШУ СВАДЬБУ',
-        date: '14 Ноября, 2026',
-        cdKicker: 'ДО САМОГО ВАЖНОГО ДНЯ',
-        cdTitle: 'Обратный отсчёт',
-        d: 'ДНЕЙ', h: 'ЧАСОВ', m: 'МИНУТ', s: 'СЕКУНД',
-        bannerSub: '14 НОЯБРЯ, 2026',
-        locKicker: 'АДРЕС',
-        schedKicker: 'ПРОГРАММА ВЕЧЕРА',
-        s1n: 'ВСТРЕЧА ГОСТЕЙ', s1d: 'Сбор гостей и приветственные фото.',
-        s2n: 'ВЫХОД ПАРЫ', s2d: 'Торжественный выход Джавохира и Мадины.',
-        s3n: 'ПРАЗДНИК', s3d: 'Ужин, тосты и танцы.'
+    const envelopeBtn = document.getElementById('envelopeBtn');
+    const envelopeScreen = document.getElementById('envelopeScreen');
+    const mainContent = document.getElementById('mainContent');
+
+    // Konvertni ochish
+    envelopeBtn.addEventListener('click', () => {
+      if (envelopeBtn.classList.contains('open')) return;
+      envelopeBtn.classList.add('open');
+
+      setTimeout(() => {
+        envelopeScreen.classList.add('hidden');
+        document.body.classList.remove('locked');
+        mainContent.classList.add('visible');
+      }, 1500);
+    });
+
+    // Ortga hisoblash (sanani o'zgartirishingiz mumkin)
+    const targetDate = new Date('2027-08-20T18:00:00').getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const diff = targetDate - now;
+
+      if (diff <= 0) {
+        document.getElementById('days').textContent = '00';
+        document.getElementById('hours').textContent = '00';
+        document.getElementById('minutes').textContent = '00';
+        document.getElementById('seconds').textContent = '00';
+        return;
       }
-    };
 
-    let lang = 'uz';
-    function toggleLang() {
-      lang = lang === 'uz' ? 'ru' : 'uz';
-      const t = TEXT[lang];
-      document.getElementById('lang-toggle').textContent = t.btn;
-      document.getElementById('seal-text').textContent = t.seal;
-      document.getElementById('t-kicker').textContent = t.kicker;
-      document.getElementById('t-date').textContent = t.date;
-      document.getElementById('t-cd-kicker').textContent = t.cdKicker;
-      document.getElementById('t-cd-title').textContent = t.cdTitle;
-      document.getElementById('l-d').textContent = t.d;
-      document.getElementById('l-h').textContent = t.h;
-      document.getElementById('l-m').textContent = t.m;
-      document.getElementById('l-s').textContent = t.s;
-      document.getElementById('t-banner-sub').textContent = t.bannerSub;
-      document.getElementById('t-loc-kicker').textContent = t.locKicker;
-      document.getElementById('t-sched-kicker').textContent = t.schedKicker;
-      document.getElementById('s1-n').textContent = t.s1n;
-      document.getElementById('s1-d').textContent = t.s1d;
-      document.getElementById('s2-n').textContent = t.s2n;
-      document.getElementById('s2-d').textContent = t.s2d;
-      document.getElementById('s3-n').textContent = t.s3n;
-      document.getElementById('s3-d').textContent = t.s3d;
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const s = Math.floor((diff % (1000 * 60)) / 1000);
+
+      document.getElementById('days').textContent = String(d).padStart(2, '0');
+      document.getElementById('hours').textContent = String(h).padStart(2, '0');
+      document.getElementById('minutes').textContent = String(m).padStart(2, '0');
+      document.getElementById('seconds').textContent = String(s).padStart(2, '0');
     }
 
-    const bgm = document.getElementById('bgm');
-    const audioFab = document.getElementById('audio-fab');
-    let playing = false;
-
-    function openSeal() {
-      const screen = document.getElementById('seal-screen');
-      screen.classList.add('opening');
-      setTimeout(() => screen.classList.add('hide'), 650);
-      bgm.play().then(() => { playing = true; audioFab.textContent = '🔊'; }).catch(() => {});
-    }
-
-    function toggleAudio() {
-      if (playing) { bgm.pause(); playing = false; audioFab.textContent = '🔇'; }
-      else { bgm.play().then(() => { playing = true; audioFab.textContent = '🔊'; }).catch(() => {}); }
-    }
-
-    const target = new Date('2026-11-14T15:15:00+05:00').getTime();
-    function tick() {
-      const diff = Math.max(0, target - Date.now());
-      document.getElementById('d').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
-      document.getElementById('h').textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
-      document.getElementById('m').textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
-      document.getElementById('s').textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
-    }
-    tick();
-    setInterval(tick, 1000);
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
   </script>
 </body>
 </html>
